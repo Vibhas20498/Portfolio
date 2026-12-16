@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #faf5ee;
+  --bg-ivory-soft: #efe7db;
+  --bg-card-surface: #fffdf9;
+  --bg-deep-surface: #12211f;
+  --ink-navy: #142220;
+  --ink-muted: #4b5c58;
+  --accent-cobalt: #0e7c66;
+  --accent-cobalt-ink: #0a6352;
+  --accent-lavender: #c5dfd3;
+  --accent-coral: #c44b28;
+  --accent-lime: #edb847;
+  --surface-glass: rgba(250, 245, 238, 0.8);
+  --border-subtle: rgba(20, 34, 32, 0.1);
+  --grid-line: rgba(14, 124, 102, 0.085);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-ivory: var(--bg-ivory);
+  --color-ivory-soft: var(--bg-ivory-soft);
+  --color-card-surface: var(--bg-card-surface);
+  --color-deep-surface: var(--bg-deep-surface);
+  --color-navy: var(--ink-navy);
+  --color-navy-muted: var(--ink-muted);
+  --color-cobalt: var(--accent-cobalt);
+  --color-cobalt-ink: var(--accent-cobalt-ink);
+  --color-lavender: var(--accent-lavender);
+  --color-coral: var(--accent-coral);
+  --color-lime: var(--accent-lime);
+
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-clash: "Clash Display", var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-space: var(--font-space-grotesk), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sculpt: var(--font-antonio), "Clash Display", ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-clash {
+  font-family: var(--font-clash);
+}
+
+.font-intro-space {
+  font-family: var(--font-space);
+}
+
+.font-sculpt {
+  font-family: var(--font-sculpt);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-ivory);
+  color: var(--ink-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--ink-navy);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--accent-lime);
+  color: var(--ink-navy);
+}
+
+/* Subtle editorial paper grain overlay */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Staggered isometric dot constellation (replaces square grids) */
+.bg-atelier-dots {
+  background-image:
+    radial-gradient(rgba(20, 34, 32, 0.085) 1px, transparent 1px),
+    radial-gradient(rgba(14, 124, 102, 0.09) 1px, transparent 1px);
+  background-size: 46px 46px;
+  background-position:
+    0 0,
+    23px 23px;
+}
+
+/* Flowing topographic contour surface */
+.bg-atelier-topography {
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='360' height='180' viewBox='0 0 360 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230E7C66' stroke-opacity='0.075' stroke-width='1'%3E%3Cpath d='M0 45 Q 90 10 180 45 T 360 45'/%3E%3Cpath d='M0 95 Q 90 60 180 95 T 360 95'/%3E%3Cpath d='M0 145 Q 90 110 180 145 T 360 145'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(rgba(20, 34, 32, 0.06) 1px, transparent 1px);
+  background-size:
+    360px 180px,
+    38px 38px;
+  background-position:
+    0 0,
+    19px 19px;
+}
+
+/* Deep Obsidian Pine dotted constellation surface (for Design Playground) */
+.bg-atelier-constellation-dark {
+  background-image:
+    radial-gradient(rgba(237, 184, 71, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(197, 223, 211, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position:
+    0 0,
+    24px 24px;
+}
+
+/* Studio & Domain Surfaces */
+.surface-placify-deck {
+  background: linear-gradient(135deg, #dfeee7 0%, #faf5ee 52%, #cbe3d7 100%);
+}
+
+.surface-domain-cobalt {
+  background: linear-gradient(135deg, #e2f2ee 0%, #faf5ee 52%, #cfe8e1 100%);
+}
+
+.surface-domain-coral {
+  background: linear-gradient(135deg, #fcedea 0%, #faf5ee 52%, #f9dbd1 100%);
+}
+
+.surface-domain-lime {
+  background: linear-gradient(135deg, #fbf1d8 0%, #faf5ee 52%, #f5e2b0 100%);
+}
+
+.surface-domain-lavender {
+  background: linear-gradient(135deg, #e7f3ed 0%, #faf5ee 52%, #d4e8de 100%);
+}
+
+.surface-contact-gradient {
+  background: linear-gradient(
+    135deg,
+    rgba(226, 242, 238, 0.82) 0%,
+    rgba(250, 245, 238, 0.72) 50%,
+    rgba(252, 237, 234, 0.82) 100%
+  );
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 34, 32, 0.24);
+  border-radius: 999px;
+  border: 2px solid var(--bg-ivory);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cobalt);
+}
+
+@media (pointer: fine) {
+  .custom-cursor-active,
+  .custom-cursor-active a,
+  .custom-cursor-active button {
+    cursor: none;
+  }
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
