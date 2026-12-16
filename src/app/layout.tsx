@@ -39,7 +39,7 @@ const antonio = Antonio({
 });
 
 export const metadata: Metadata = {
-  title: "Vibhas Kadam — Creative Technologist | AI, Data & Software",
+  title: "Vibhas Kadam · Portfolio",
   description:
     "Personal portfolio of Vibhas Kadam — Creative Technologist, AI & ML Enthusiast, Data Analyst, and Software Developer crafting intelligent, meaningful digital experiences.",
   keywords: [

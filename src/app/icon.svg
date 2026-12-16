@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="vk-corner" cx="85%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#0E7C66" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#12211F" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#12211F" />
+  <rect width="64" height="64" rx="16" fill="url(#vk-corner)" />
+  <rect
+    x="1.5"
+    y="1.5"
+    width="61"
+    height="61"
+    rx="14.5"
+    stroke="#FAF5EE"
+    stroke-opacity="0.14"
+    stroke-width="1.5"
+  />
+  <path
+    d="M11 21C11 15.477 15.477 11 21 11H43C48.523 11 53 15.477 53 21"
+    stroke="#EDB847"
+    stroke-opacity="0.55"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+  <path
+    d="M15.5 21L25 45L34 23.5"
+    stroke="#FAF5EE"
+    stroke-width="4.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M38 21V45M38 33L49.5 21M42.5 29L50.5 45"
+    stroke="#EDB847"
+    stroke-width="4.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
