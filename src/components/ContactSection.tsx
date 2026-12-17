@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Mail,
@@ -13,6 +13,7 @@ import {
   Copy,
   Check,
   Globe,
+  Eye,
 } from "lucide-react";
 import { siteConfig } from "@/data/portfolio";
 import { MagneticButton } from "./MagneticButton";
@@ -181,6 +182,35 @@ export function ContactSection() {
   const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(
     null
   );
+  const [visitorCount, setVisitorCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const sessionKey = "vk_portfolio_counted";
+    const alreadyCounted =
+      typeof window !== "undefined" &&
+      window.sessionStorage.getItem(sessionKey) === "1";
+
+    fetch("/api/visitors", {
+      method: alreadyCounted ? "GET" : "POST",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { count?: number } | null) => {
+        if (!cancelled && data && typeof data.count === "number") {
+          setVisitorCount(data.count);
+          if (!alreadyCounted && typeof window !== "undefined") {
+            window.sessionStorage.setItem(sessionKey, "1");
+          }
+        }
+      })
+      .catch(() => {
+        // Ignore network errors cleanly
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const focusForm = () => {
     const el = document.getElementById("conversation-form");
@@ -717,9 +747,17 @@ export function ContactSection() {
             </span>
           </div>
 
-          <p className="font-display text-xs text-[#FAF5EE]/55">
-            Designed &amp; engineered with Next.js, Tailwind &amp; Motion · 2026
-          </p>
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-intro-space text-xs text-[#FAF5EE]/85 shadow-sm">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
+            </span>
+            <Eye className="h-3.5 w-3.5 text-lime" />
+            <span className="text-[#FAF5EE]/65">Visitors</span>
+            <span className="font-semibold tabular-nums text-[#FAF5EE]">
+              {visitorCount !== null ? visitorCount.toLocaleString() : "—"}
+            </span>
+          </div>
         </motion.div>
       </div>
     </footer>
